@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyst Portal | Login</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0b10;
+            --card-bg: rgba(18, 20, 28, 0.8);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --neon-blue: #00d2ff;
+            --neon-purple: #9b51e0;
+            --danger-red: #ff3366;
+            --success-green: #27c93f;
+            --text-main: #f8f9fa;
+            --text-muted: #8e94a8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(155, 81, 224, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 0 40px rgba(155, 81, 224, 0.1), 0 0 10px rgba(0, 210, 255, 0.1);
+            width: 100%;
+            max-width: 440px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .brand-title {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+            display: inline-block;
+            margin-bottom: 0.2rem;
+        }
+
+        .brand-icon {
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .portal-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            margin-top: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .portal-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .input-group-custom {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 4px 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group-custom:focus-within {
+            border-color: rgba(155, 81, 224, 0.5);
+            box-shadow: 0 0 0 2px rgba(155, 81, 224, 0.2);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .input-group-custom i {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-right: 12px;
+        }
+
+        .input-custom {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 10px 0;
+            width: 100%;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .input-custom::placeholder {
+            color: rgba(142, 148, 168, 0.6);
+        }
+
+        .input-group-custom.email-group {
+            border-color: rgba(0, 210, 255, 0.4);
+            box-shadow: 0 0 8px rgba(0, 210, 255, 0.15);
+        }
+
+        .btn-login {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            transition: opacity 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-login:hover {
+            opacity: 0.9;
+        }
+
+        .scanning-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.8rem;
+            display: block;
+            opacity: 0.7;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .divider::before { margin-right: .5em; }
+        .divider::after { margin-left: .5em; }
+
+        .social-login-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-social {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-social:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+        
+        .btn-social img {
+            width: 16px;
+            height: 16px;
+        }
+
+        .links-area {
+            margin-bottom: 1.5rem;
+        }
+
+        .forgot-link {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: white;
+        }
+
+        .system-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(39, 201, 63, 0.1);
+            border: 1px solid rgba(39, 201, 63, 0.3);
+            color: var(--success-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            font-size: 0.7rem;
+            color: rgba(142, 148, 168, 0.6);
+            line-height: 1.5;
+        }
+
+        .footer-text strong {
+            color: var(--text-muted);
+        }
+
+        /* Video Background CSS */
+        .video-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+            opacity: 0.7; /* Optional: darken the video slightly so text is readable */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Looping Video Background -->
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="{{ url_for('static', filename='videos/bg_video.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="login-card">
+        <div class="text-center mb-1">
+            <i class="bi bi-shield-check brand-icon"></i>
+            <h1 class="brand-title">Serverless Threat Intel</h1>
+        </div>
+        
+        <h2 class="portal-title">Analyst Login Portal</h2>
+        <p class="portal-subtitle">Access Global Threat Intelligence Network</p>
+
+        <!-- Flash messages for errors -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-danger py-2" style="background: rgba(255, 51, 102, 0.1); border: 1px solid var(--danger-red); color: var(--danger-red); font-size: 0.85rem;" role="alert">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="input-group-custom email-group">
+                <i class="bi bi-envelope"></i>
+                <input type="text" name="username" class="input-custom" placeholder="Enter your analyst email address" required autofocus>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="bi bi-key"></i>
+                <input type="password" name="password" class="input-custom" placeholder="••••••••••••" required>
+                <i class="bi bi-eye-slash ms-auto cursor-pointer" style="cursor: pointer; opacity: 0.6;"></i>
+            </div>
+
+            <button type="submit" class="btn-login">Secure Login</button>
+            <span class="scanning-text"><i class="bi bi-arrow-repeat me-1 spinner-border spinner-border-sm" style="width: 0.75rem; height: 0.75rem; border-width: 0.1em; vertical-align: middle;"></i> Scanning for credentials...</span>
+        </form>
+
+        <div class="divider">OR LOGIN WITH</div>
+
+        <div class="social-login-container">
+            <a href="#" class="btn-social">
+                <i class="bi bi-google text-danger"></i> Log in with Google
+            </a>
+            <a href="#" class="btn-social">
+                <i class="bi bi-github"></i> Log in with GitHub
+            </a>
+        </div>
+
+        <!-- Biometrics removed per user request -->
+
+        <div class="links-area">
+            <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <div class="system-status">
+            <i class="bi bi-check-circle-fill"></i> SYSTEM STATUS: SECURE
+        </div>
+
+        <div class="footer-text">
+            &copy; 2026 CYBERNETIX INTEL LLC<br>
+            <strong>SECURITY NOTICE:</strong> Unauthorized access is strictly prohibited.
+        </div>
+    </div>
+
+</body>
+</html>
